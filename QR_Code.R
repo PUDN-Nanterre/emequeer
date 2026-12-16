@@ -6,38 +6,58 @@ library(qrcode)
 library(readxl)
 
 
-# liste d'url 
+# liste d'url contacts publics
 
 Seeds <- "Z:/Contacts.xlsx"
 url_list <- read_excel(Seeds) |> 
   select(Seed, url_Seed) |> 
   rename(url = url_Seed)
 
+# seq_len(nrow(url_list))
 
-for(i in 1:length(url_list$url)){
+for (i in seq_len(10)) {
   
-  # url a afficher par le qrcode (graine)
-  
-  # i <- 1
-  url <- url_list$url[i]
+  url  <- url_list$url[i]
   seed <- url_list$Seed[i]
   
-  # ----- ouvrir le device PNG ---------------------------------------
   png(
-    filename = paste0("QRCodes/",seed, ".png"),   # ex. "ABC123.png"
-    width    = 400,                  # largeur en pixels (ajustez à votre besoin)
-    height   = 400,                  # hauteur en pixels
-    res      = 96                    # résolution (dpi)
+    filename = paste0("QRCodes/", seed, ".png"),
+    width    = 300,
+    height   = 340,      # un peu plus haut pour laisser la place au texte
+    res      = 96
   )
   
+  par(mar = c(3, 0, 0, 0))          # marge en bas pour la phrase
   
   qr_code(url) |> plot()
   
-  dev.off()  
+  mtext(url, side = 1, line = 1, cex = 1.2, font = 2)
+  
+  dev.off()
 }
 
 
-# exemple de stockage sur gitlab : https://gitlab.huma-num.fr/bchauvel/test_img/-/raw/main/img/A01.png
+# liste invitations enquêtés
 
+for (i in seq_len(10)) {
+  
+  url  <- "https://enquete.univ-paris1.fr/EMEQUEER?lang=fr&Seed=guest"
+  seed <- 3*i
+  
+  png(
+    filename = paste0("QRCodes/guest", seed, ".png"),
+    width    = 300,
+    height   = 340,      # un peu plus haut pour laisser la place au texte
+    res      = 96
+  )
+  
+  par(mar = c(3, 0, 0, 0))          # marge en bas pour la phrase
+  
+  qr_code(url) |> plot()
+  
+  mtext(url, side = 1, line = 1, cex = 1.2, font = 2)
+  
+  dev.off()
+}
 
 
