@@ -31,7 +31,7 @@ for (i in seq_len(10)) {
   
   qr_code(url) |> plot()
   
-  mtext(url, side = 1, line = 1, cex = 1.2, font = 2)
+  mtext("invitation à l'enquête EMEQUEER", side = 1, line = 1, cex = 0.8, font = 2)
   
   dev.off()
 }
@@ -39,7 +39,7 @@ for (i in seq_len(10)) {
 
 # liste invitations enquêtés
 
-for (i in seq_len(10)) {
+for (i in seq_len(3000)) {
   
   url  <- "https://enquete.univ-paris1.fr/EMEQUEER?lang=fr&Seed=guest"
   seed <- 3*i
@@ -55,7 +55,7 @@ for (i in seq_len(10)) {
   
   qr_code(url) |> plot()
   
-  mtext(url, side = 1, line = 1, cex = 1.2, font = 2)
+  mtext("invitation à l'enquête EMEQUEER", side = 1, line = 1, cex = 0.8, font = 2)
   
   dev.off()
 }
