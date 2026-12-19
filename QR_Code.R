@@ -8,7 +8,7 @@ library(readxl)
 
 # liste d'url contacts publics
 
-Seeds <- "Z:/Contacts.xlsx"
+Seeds <- "Z:/Contacts_261219.xlsx"
 url_list <- read_excel(Seeds) |> 
   select(Seed, url_Seed) |> 
   rename(url = url_Seed)
