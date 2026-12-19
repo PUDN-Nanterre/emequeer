@@ -10,14 +10,12 @@ library(readxl)
 
 Seeds <- "Z:/Contacts_261219.xlsx"
 url_list <- read_excel(Seeds) |> 
-  select(Seed, url_Seed) |> 
-  rename(url = url_Seed)
+  select(Seed)
 
-# seq_len(nrow(url_list))
 
-for (i in seq_len(10)) {
+for (i in seq_len(nrow(url_list))) {
   
-  url  <- url_list$url[i]
+  url  <- paste0("https://enquete.univ-paris1.fr/EMEQUEER?lang=fr&Seed",url_list$Seed[i])
   seed <- url_list$Seed[i]
   
   png(
